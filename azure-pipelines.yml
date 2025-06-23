@@ -8,14 +8,12 @@ variables:
   tag: '$(Build.BuildId)'
 
 steps:
-  # 🔐 Step 1: Login to Docker Hub
   - task: Docker@2
     displayName: 'Docker Login'
     inputs:
       command: login
       containerRegistry: 'dpdzero-devops'  # Docker Hub service connection name
 
-  # 🔧 Step 2: Build and Push Nginx Image
   - task: Docker@2
     displayName: 'Build Nginx Image'
     inputs:
@@ -28,7 +26,6 @@ steps:
         $(tag)
         latest
 
-  # 🔧 Step 3: Build and Push Service1 Image
   - task: Docker@2
     displayName: 'Build Service1 Image'
     inputs:
@@ -41,7 +38,6 @@ steps:
         $(tag)
         latest
 
-  # 🔧 Step 4: Build and Push Service2 Image
   - task: Docker@2
     displayName: 'Build Service2 Image'
     inputs:
