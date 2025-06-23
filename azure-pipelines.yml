@@ -5,28 +5,51 @@ pool:
   name: dpdzero-devops
 
 variables:
-  dockerHubRepository: "hritiksagar01/internship-azure-springboot"
   tag: '$(Build.BuildId)'
 
 steps:
+  # 🔐 Step 1: Login to Docker Hub
   - task: Docker@2
-    displayName: 'Build Product-Internship Image'
+    displayName: 'Docker Login'
     inputs:
-      containerRegistry: 'azure-Project-Demo-Internship'
-      repository: '$(dockerHubRepository)'
-      command: 'build'
-      Dockerfile: '$(Build.SourcesDirectory)/dind/Dockerfile'  # <- updated path
-      buildContext: '$(Build.SourcesDirectory)/dind'           # <- updated context
+      command: login
+      containerRegistry: 'dpdzero-devops'  # Docker Hub service connection name
+
+  # 🔧 Step 2: Build and Push Nginx Image
+  - task: Docker@2
+    displayName: 'Build Nginx Image'
+    inputs:
+      containerRegistry: 'dpdzero-devops'
+      repository: 'hritiksagar01/nginx-devops-internship'
+      command: 'buildAndPush'
+      Dockerfile: '$(Build.SourcesDirectory)/nginx/Dockerfile'
+      buildContext: '$(Build.SourcesDirectory)/nginx'
       tags: |
         $(tag)
         latest
 
+  # 🔧 Step 3: Build and Push Service1 Image
   - task: Docker@2
-    displayName: 'Build Product-Internship Image'
+    displayName: 'Build Service1 Image'
     inputs:
-      containerRegistry: 'azure-Project-Demo-Internship'
-      repository: '$(dockerHubRepository)'
-      command: 'push'
+      containerRegistry: 'dpdzero-devops'
+      repository: 'hritiksagar01/service1-devops-internship'
+      command: 'buildAndPush'
+      Dockerfile: '$(Build.SourcesDirectory)/service_1/Dockerfile'
+      buildContext: '$(Build.SourcesDirectory)/service_1'
+      tags: |
+        $(tag)
+        latest
+
+  # 🔧 Step 4: Build and Push Service2 Image
+  - task: Docker@2
+    displayName: 'Build Service2 Image'
+    inputs:
+      containerRegistry: 'dpdzero-devops'
+      repository: 'hritiksagar01/service2-devops-internship'
+      command: 'buildAndPush'
+      Dockerfile: '$(Build.SourcesDirectory)/service_2/Dockerfile'
+      buildContext: '$(Build.SourcesDirectory)/service_2'
       tags: |
         $(tag)
         latest

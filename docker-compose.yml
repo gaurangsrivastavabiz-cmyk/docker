@@ -1,7 +1,40 @@
 
+# services:
+#   nginx:
+#     build: ./nginx
+#     ports:
+#       - "8080:80"
+#     depends_on:
+#       - service1
+#       - service2
+
+#   service1:
+#     build: ./service_1
+#     expose:
+#       - "8001"
+#     healthcheck:
+#       test: ["CMD", "wget", "--spider", "-q", "http://localhost:8001/ping"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 3
+
+#   service2:
+#     build: ./service_2
+#     expose:
+#       - "8002"
+#     healthcheck:
+#       test: ["CMD", "curl", "-f", "http://localhost:8002/ping"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 3
+
+
+version: '3.8'
+
 services:
   nginx:
     build: ./nginx
+    image: hritiksagar01/nginx-devops-internship:latest
     ports:
       - "8080:80"
     depends_on:
@@ -10,6 +43,7 @@ services:
 
   service1:
     build: ./service_1
+    image: hritiksagar01/service1-devops-internship:latest
     expose:
       - "8001"
     healthcheck:
@@ -20,6 +54,7 @@ services:
 
   service2:
     build: ./service_2
+    image: hritiksagar01/service2-devops-internship:latest
     expose:
       - "8002"
     healthcheck:
