@@ -12,7 +12,7 @@ steps:
     displayName: 'Docker Login'
     inputs:
       command: login
-      containerRegistry: 'dpdzero-devops'  # Docker Hub service connection name
+      containerRegistry: 'dpdzero-devops'
 
   - task: Docker@2
     displayName: 'Build Nginx Image'
