@@ -28,6 +28,7 @@
 #       timeout: 5s
 #       retries: 3
 
+# added some images for cicd azure piplines for quick buidling and pushing docker images to docker hub
 
 version: '3.8'
 
