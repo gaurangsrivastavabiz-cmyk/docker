@@ -1,0 +1,32 @@
+trigger:
+  - main
+
+pool:
+  name: dpdzero-devops
+
+variables:
+  dockerHubRepository: "hritiksagar01/internship-azure-springboot"
+  tag: '$(Build.BuildId)'
+
+steps:
+  - task: Docker@2
+    displayName: 'Build Product-Internship Image'
+    inputs:
+      containerRegistry: 'azure-Project-Demo-Internship'
+      repository: '$(dockerHubRepository)'
+      command: 'build'
+      Dockerfile: '$(Build.SourcesDirectory)/dind/Dockerfile'  # <- updated path
+      buildContext: '$(Build.SourcesDirectory)/dind'           # <- updated context
+      tags: |
+        $(tag)
+        latest
+
+  - task: Docker@2
+    displayName: 'Build Product-Internship Image'
+    inputs:
+      containerRegistry: 'azure-Project-Demo-Internship'
+      repository: '$(dockerHubRepository)'
+      command: 'push'
+      tags: |
+        $(tag)
+        latest
